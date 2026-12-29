@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Iksha Browser</title>
+  <meta name="description" content="Privacy Policy for Iksha Browser. No accounts, no telemetry servers, and browsing data stays locally on your device." />
+  <link rel="icon" type="image/png" href="./assets/iksha-icon.png" />
+  <style>
+    :root {
+      --bg: #111215;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-elevated: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-1: #eceef2;
+      --text-2: #b4b9c4;
+      --text-3: #848b99;
+      --accent: #74a8ff;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --sans: "Segoe UI Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    header.nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 36px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-1);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .nav-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .nav-link {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-elevated);
+      color: var(--text-1);
+    }
+
+    article.policy {
+      padding: 36px 34px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 34px);
+      font-weight: 620;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .meta {
+      margin: 0 0 28px;
+      font-size: 13px;
+      color: var(--text-3);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-1);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-2);
+      font-size: 14.5px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    li strong { color: var(--text-1); font-weight: 560; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text-1);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a { color: var(--text-2); }
+    footer a:hover { color: var(--text-1); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 18px 16px 40px; }
+      article.policy { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="./">
+        <img src="./assets/iksha-icon.png" alt="Iksha Browser icon" />
+        <span>Iksha Browser</span>
+      </a>
+      <a class="nav-link" href="./">← Back to Download</a>
+    </header>
+
+    <article class="policy">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 30, 2026 · Applies to Iksha Browser for Windows (direct installer and Microsoft Store builds)</p>
+
+      <p>
+        Iksha Browser is developed by Atharv Mishra with a simple privacy principle: your browsing belongs on your device. This policy explains what data stays local, what direct network connections the browser makes, and how to reach support.
+      </p>
+
+      <h2>1. No Accounts, No Data Sales, No Telemetry Servers</h2>
+      <p>
+        Iksha does not require an account, does not sell or rent user data, and does not operate tracking or analytics servers collecting your browsing history, bookmarks, passwords, downloads, or form entries.
+      </p>
+
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>
+        All browser profile data stays locally on your computer under your Windows profile (<code>%APPDATA%\iksha-browser</code> for direct installer builds, or isolated per-package application storage for Microsoft Store installs). This includes:
+      </p>
+      <ul>
+        <li>Browsing history, cookies, site storage, and cached files</li>
+        <li>Bookmarks, Spaces, pinned tabs, and downloads metadata</li>
+        <li>Appearance preferences, search engine selection, and browser settings</li>
+        <li>Chrome extensions you install and their local extension storage</li>
+      </ul>
+      <p>
+        <strong>Private Windows:</strong> Opening a Private window (<code>Ctrl+Shift+N</code>) uses a separate in-memory session with extensions disabled. Cookies, cached data, and site storage created in a Private window are discarded when it closes, and Private visits are not added to your history.
+      </p>
+      <p>
+        You can delete local history, bookmarks, downloads entries, or extensions directly inside Iksha, or remove all profile data by deleting the application data folder after closing the browser.
+      </p>
+
+      <h2>3. Network Connections Iksha Makes</h2>
+      <p>
+        To function as a web browser, Iksha connects directly to the following services over standard web protocols:
+      </p>
+      <ul>
+        <li><strong>Websites you visit:</strong> Pages you open, the search engine you choose, and any Chrome extensions you install communicate directly with their respective servers under their own privacy policies.</li>
+        <li><strong>Application updates (direct <code>.exe</code> builds only):</strong> Direct installer builds contact <code>github.com</code> and <code>api.github.com</code> (<code>AtharvMishra14/iksha-browser-releases</code>) to check for and download newer releases. Automatic GitHub update checks are disabled on Microsoft Store builds, where the Microsoft Store manages updates.</li>
+        <li><strong>Media playback &amp; ad-blocking lists:</strong> When required for DRM-protected streaming media, Castlabs Electron fetches or updates the Widevine Content Decryption Module (CDM). Iksha Shield periodically downloads public filter-list updates (such as EasyList, EasyPrivacy, and Fanboy lists) to block ads and trackers locally on your device.</li>
+      </ul>
+
+      <h2>4. Changes to This Policy</h2>
+      <p>
+        If Iksha's privacy practices change in a future release, this page will be updated with a new effective date.
+      </p>
+
+      <h2>5. Contact &amp; Support</h2>
+      <p>
+        For bug reports, questions, or privacy inquiries, please open an issue on <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">GitHub Issues</a> or email <a href="mailto:atharvmishra14022005@gmail.com">atharvmishra14022005@gmail.com</a>.
+      </p>
+
+      <h2>6. Third-Party Licenses &amp; Notices</h2>
+      <p>
+        Iksha Browser is built on top of open-source and third-party components, each governed by its own license terms:
+      </p>
+      <ul>
+        <li><strong>Electron / Castlabs Electron for Content Security (ECS)</strong> — desktop application runtime and Widevine CDM integration</li>
+        <li><strong>Chromium</strong> — web rendering and networking engine</li>
+        <li><strong>@ghostery/adblocker-electron</strong> — network and cosmetic ad/tracker filtering engine</li>
+        <li><strong>electron-chrome-extensions</strong> &amp; <strong>electron-chrome-web-store</strong> — Chrome MV3 extension and Web Store compatibility layer</li>
+        <li><strong>electron-updater</strong> — in-app update delivery for direct Windows installer builds</li>
+      </ul>
+    </article>
+
+    <footer>
+      <span>© 2026 Atharv Mishra · Iksha Browser</span>
+      <div class="footer-links">
+        <a href="./">Download</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Release Notes</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">Report an Issue</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

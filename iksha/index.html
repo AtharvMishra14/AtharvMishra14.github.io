@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iksha Browser — Pure sight. Zero clutter.</title>
+  <meta name="description" content="Iksha is a calm, fast, privacy-minded Windows browser featuring Arc-style vertical tabs, Compact Peek, Command Bar, built-in ad shielding, Chrome MV3 extensions, and Widevine DRM." />
+  <link rel="icon" type="image/png" href="./assets/iksha-icon.png" />
+  <style>
+    :root {
+      --bg: #111215;
+      --frame: #16171a;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-elevated: rgba(255, 255, 255, 0.075);
+      --surface-active: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-1: #eceef2;
+      --text-2: #b4b9c4;
+      --text-3: #848b99;
+      --accent: #4c8dff;
+      --accent-hover: #5f99ff;
+      --ok: #5bc290;
+      --warn-bg: rgba(217, 160, 106, 0.09);
+      --warn-border: rgba(217, 160, 106, 0.24);
+      --warn-text: #e3bf94;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --sans: "Segoe UI Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Subtle matte grain texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Top Nav */
+    header.nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-1);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-elevated);
+      color: var(--text-1);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 52px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 620;
+      letter-spacing: -0.032em;
+      line-height: 1.08;
+      color: var(--text-1);
+    }
+
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--text-2);
+      max-width: 46ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--text-1);
+      color: #111215;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 160ms var(--ease), background 160ms var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .beta-note {
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12.5px;
+      line-height: 1.5;
+      max-width: 48ch;
+    }
+
+    /* Miniature Browser Preview Card */
+    .preview-shell {
+      border-radius: 16px;
+      padding: 10px;
+      background: var(--frame);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 8px;
+      min-height: 292px;
+    }
+
+    .preview-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .preview-url {
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .preview-tile {
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .preview-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 2px 0;
+    }
+
+    .preview-tab {
+      height: 24px;
+      border-radius: 6px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    .preview-tab.active {
+      background: var(--surface-active);
+      color: var(--text-1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+    }
+
+    .preview-tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .preview-tab.active .preview-tab-dot {
+      background: var(--accent);
+    }
+
+    .preview-bottom {
+      margin-top: auto;
+      display: flex;
+      gap: 5px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .preview-ico {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .preview-canvas {
+      border-radius: 10px;
+      background: linear-gradient(180deg, #1b1d22 0%, #15171b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+    }
+
+    .preview-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .preview-search {
+      width: 82%;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 8px;
+    }
+
+    .preview-caption {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    /* Section */
+    .section-head {
+      margin: 16px 0 22px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-3);
+    }
+
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+
+    .feature {
+      padding: 18px 18px 19px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .feature:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .feature h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      letter-spacing: -0.01em;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* Requirements Bar */
+    .req-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 48px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .req-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .req-items span strong {
+      color: var(--text-1);
+      font-weight: 550;
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a {
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color 140ms var(--ease);
+    }
+
+    footer a:hover { color: var(--text-1); }
+
+    svg.ico {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 46px 0 38px;
+        gap: 32px;
+      }
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 18px 16px 40px; }
+      .features { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+      .preview-shell { grid-template-columns: 102px 1fr; min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="./">
+        <img src="./assets/iksha-icon.png" alt="Iksha Browser icon" />
+        <span>Iksha Browser</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link hide-sm" href="#features">Features</a>
+        <a class="nav-link" href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Releases</a>
+        <a class="nav-link" href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Windows x64 · Direct Installer</span>
+          </div>
+          <h1>Iksha Browser</h1>
+          <p class="lead">
+            Pure sight. Zero clutter. A calm, modern Windows browser with Arc-style vertical tabs, built-in ad shielding, Chrome MV3 extensions, and Widevine DRM streaming.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/latest">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14" />
+              </svg>
+              <span>Download for Windows</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Release Notes</a>
+          </div>
+          <p class="beta-note">
+            Windows SmartScreen may show an 'Unknown publisher' warning on direct <code>.exe</code> downloads until the Microsoft Store release goes live—click <strong>More info → Run anyway</strong>.
+          </p>
+        </div>
+
+        <div class="preview-shell" aria-label="Iksha Browser layout preview">
+          <div class="preview-sidebar">
+            <div class="preview-url">github.com</div>
+            <div class="preview-grid">
+              <div class="preview-tile"></div>
+              <div class="preview-tile"></div>
+              <div class="preview-tile"></div>
+            </div>
+            <div class="preview-divider"></div>
+            <div class="preview-tab active">
+              <span class="preview-tab-dot"></span>
+              <span>New Tab</span>
+            </div>
+            <div class="preview-tab">
+              <span class="preview-tab-dot"></span>
+              <span>Docs</span>
+            </div>
+            <div class="preview-tab">
+              <span class="preview-tab-dot"></span>
+              <span>YouTube</span>
+            </div>
+            <div class="preview-bottom">
+              <span class="preview-ico"></span>
+              <span class="preview-ico"></span>
+              <span class="preview-ico"></span>
+              <span class="preview-ico"></span>
+            </div>
+          </div>
+          <div class="preview-canvas">
+            <img class="preview-logo" src="./assets/iksha-logo.png" alt="Iksha emblem" />
+            <p class="preview-caption">Pure sight. Zero clutter.</p>
+            <div class="preview-search">Search or enter URL...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="section-head">
+          <h2>Built for quiet, everyday speed</h2>
+          <p>Focused chrome, native tab isolation, and no account or telemetry servers.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Arc-Style Vertical Tabs</h3>
+            </div>
+            <p>Resizable picture-frame sidebar with Spaces, pinned tabs, and hide-only switching so background tabs stay alive while throttling CPU.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Compact Peek Mode</h3>
+              <span class="kbd">Ctrl+S</span>
+            </div>
+            <p>Collapse the sidebar for a full-bleed viewport. Move your cursor to the left edge to peek it back open without breaking focus.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Floating Command Bar</h3>
+              <span class="kbd">Ctrl+T</span>
+            </div>
+            <p>Spotlight-style overlay triggered with Ctrl+T or Ctrl+L to search open tabs, bookmarks, history, URLs, and web queries.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Live Appearance Studio</h3>
+            </div>
+            <p>Switch between Graphite, Alabaster, Ink, Clay Rose, and Pine washes with Windows 11 Mica translucency and subtle matte grain.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Built-In Iksha Shield</h3>
+            </div>
+            <p>Network-layer ad and tracker blocking paired with a synchronous YouTube ad shield that strips player ad payloads before playback.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Chrome MV3 Extensions</h3>
+            </div>
+            <p>Load unpacked extensions or install from the Chrome Web Store with toolbar popups, persistent enable/disable state, and in-tab options.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Isolated Private Windows</h3>
+              <span class="kbd">Ctrl+Shift+N</span>
+            </div>
+            <p>Dedicated in-memory session with cookies and history cleared on close and zero extension mounting or access.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Widevine DRM Playback</h3>
+            </div>
+            <p>Built on Castlabs Electron for Content Security with Widevine L3 + EME permissions and clean desktop Chrome Client Hints.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Automatic In-App Updates</h3>
+            </div>
+            <p>Quiet background checks notify you when a new installer is ready—download with live progress and restart to install in one click.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="req-strip" aria-label="System requirements">
+        <div class="req-items">
+          <span><strong>Platform:</strong> Windows 10 / 11 (64-bit)</span>
+          <span><strong>Data:</strong> Stored locally on your PC</span>
+          <span><strong>Account:</strong> None required</span>
+        </div>
+        <a href="./privacy.html">Read Privacy Policy →</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Atharv Mishra · Iksha Browser</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Release Notes</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">Report an Issue</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
