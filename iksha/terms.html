@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — Iksha Browser</title>
+  <meta name="description" content="Terms of Use for Iksha Browser for Windows." />
+  <link rel="icon" type="image/png" href="./assets/iksha-icon.png" />
+  <style>
+    :root {
+      --bg: #111215;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-elevated: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-1: #eceef2;
+      --text-2: #b4b9c4;
+      --text-3: #848b99;
+      --accent: #74a8ff;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --sans: "Segoe UI Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    header.nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 36px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-1);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .nav-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .nav-link {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-elevated);
+      color: var(--text-1);
+    }
+
+    article.policy {
+      padding: 36px 34px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 34px);
+      font-weight: 620;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .meta {
+      margin: 0 0 28px;
+      font-size: 13px;
+      color: var(--text-3);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-1);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-2);
+      font-size: 14.5px;
+    }
+
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text-1); font-weight: 560; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text-1);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer a { color: var(--text-2); }
+    footer a:hover { color: var(--text-1); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 18px 16px 40px; }
+      article.policy { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="./">
+        <img src="./assets/iksha-icon.png" alt="Iksha Browser icon" />
+        <span>Iksha Browser</span>
+      </a>
+      <a class="nav-link" href="./">← Back to Download</a>
+    </header>
+
+    <article class="policy">
+      <h1>Terms of Use</h1>
+      <p class="meta">Effective date: December 31, 2026 · Applies to Iksha Browser for Windows (direct installer and Microsoft Store builds)</p>
+
+      <p>
+        By downloading, installing, or using Iksha Browser ("Iksha"), provided by Atharv Mishra, you agree to these Terms of Use and our <a href="./privacy.html">Privacy Policy</a>.
+      </p>
+
+      <h2>1. License to Use</h2>
+      <p>
+        You are granted a free, non-exclusive, revocable, non-transferable license to install and use Iksha for personal or desktop browsing on compatible Windows devices. Third-party open-source components included with Iksha remain governed by their respective licenses (see <a href="./privacy.html#third-party-notices">Open-Source Notices</a> and <code>Settings → About &amp; Updates → Open-Source Licenses</code> inside the app).
+      </p>
+
+      <h2>2. Acceptable Use &amp; DRM Respect</h2>
+      <ul>
+        <li>Do not use Iksha for unlawful activity or to circumvent copyright protections.</li>
+        <li>Do not reverse-engineer, tamper with, or extract Google Widevine CDM or other third-party DRM components included or fetched for protected streaming playback.</li>
+      </ul>
+
+      <h2>3. Third-Party Websites, Extensions &amp; Services</h2>
+      <p>
+        Iksha lets you access third-party websites, search engines, streaming services, and Chrome extensions. Those third-party services are not operated or endorsed by Atharv Mishra and are governed solely by their own terms of service and privacy policies.
+      </p>
+
+      <h2>4. Updates &amp; Availability</h2>
+      <p>
+        Direct installer (<code>.exe</code>) builds receive updates from GitHub Releases; Microsoft Store builds receive updates through the Microsoft Store. Features may change or be discontinued at any time without obligation to maintain future versions.
+      </p>
+
+      <h2>5. Disclaimer of Warranties ("AS IS")</h2>
+      <p>
+        Iksha is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, uninterrupted operation, or error-free security.
+      </p>
+
+      <h2>6. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, Atharv Mishra shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or access arising out of your use of or inability to use Iksha.
+      </p>
+
+      <h2>7. Governing Law</h2>
+      <p>
+        These Terms are governed by the laws of India, without regard to conflict-of-law principles, except where mandatory local consumer protection laws apply (including applicable Microsoft Store terms).
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Questions about these Terms? Open an issue on <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">GitHub Issues</a> or email <a href="mailto:atharvmishra14022005@gmail.com">atharvmishra14022005@gmail.com</a>.
+      </p>
+    </article>
+
+    <footer>
+      <span>© 2026 Atharv Mishra · Iksha Browser</span>
+      <div class="footer-links">
+        <a href="./">Download</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Release Notes</a>
+        <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">Report an Issue</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

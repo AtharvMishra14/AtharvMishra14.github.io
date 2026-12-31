@@ -219,9 +219,9 @@
       <ul>
         <li>Browsing history, cookies, site storage, and cached files (separated per isolated Workspace container, e.g. Personal, Work, Dev, Explore, or custom spaces)</li>
         <li>Bookmarks, pinned tabs, workspace definitions, domain routing rules, local session snapshots (including per-tab <code>pinned</code> state alongside <code>workspaceId</code>), archived tabs, and downloads metadata</li>
-        <li>Main window bounds and maximized state in <code>window-state.json</code> (never written by Private windows)</li>
+        <li>Local profile files stored under your profile folder: <code>iksha-settings.json</code>, <code>iksha-bookmarks.json</code>, <code>iksha-history.json</code>, <code>iksha-downloads.json</code>, <code>iksha-extensions.json</code>, <code>workspaces.json</code>, <code>session-snapshots.json</code>, <code>archived-tabs.json</code>, <code>window-state.json</code> (never written by Private windows), and compiled filter-list cache <code>iksha-shield-v2.bin</code></li>
         <li>Appearance preferences, search engine selection, URL tracking-tag cleaner allowlist, and browser settings</li>
-        <li>Chrome extensions you install and their local extension storage</li>
+        <li>Chrome extensions you install and their local extension storage; files you explicitly download are saved to your Windows <code>Downloads</code> folder</li>
       </ul>
       <p>
         <strong>Offline &amp; Error Pages:</strong> Iksha's built-in offline/error page (<code>error.html</code>) renders strictly locally on your device with zero crash or error reports sent externally.
@@ -238,9 +238,9 @@
         To function as a web browser, Iksha connects directly to the following services over standard web protocols:
       </p>
       <ul>
-        <li><strong>Websites you visit:</strong> Pages you open, the search engine you choose, and any Chrome extensions you install communicate directly with their respective servers under their own privacy policies.</li>
+        <li><strong>Websites you visit &amp; search engines:</strong> Pages you open, the search engine you select (DuckDuckGo, Google, Brave Search, Perplexity, Startpage, Bing, or Ecosia — plus bang shortcuts such as <code>yt</code>, <code>w</code>, and <code>gh</code>), the Chrome Web Store (<code>chromewebstore.google.com</code> when opened by you), and any Chrome extensions you install communicate directly with their respective servers under their own privacy policies. Hovering Start Page shortcut tiles may send lightweight preconnect hints to <code>duckduckgo.com</code>, <code>google.com</code>, <code>youtube.com</code>, <code>github.com</code>, and <code>wikipedia.org</code>.</li>
         <li><strong>Application updates (direct <code>.exe</code> builds only):</strong> Direct installer builds contact <code>github.com</code> and <code>api.github.com</code> (<code>AtharvMishra14/iksha-browser-releases</code>) to check for and download newer releases. Automatic GitHub update checks are disabled on Microsoft Store builds, where the Microsoft Store manages updates.</li>
-        <li><strong>Media playback &amp; ad-blocking lists:</strong> When required for DRM-protected streaming media, Castlabs Electron fetches or updates the Widevine Content Decryption Module (CDM). Iksha Shield periodically downloads public filter-list updates (such as EasyList, EasyPrivacy, and Fanboy lists) to block ads and trackers locally on your device.</li>
+        <li><strong>Media playback &amp; ad-blocking lists:</strong> When required for DRM-protected streaming media, Castlabs Electron checks Google's component update servers to fetch or update the Widevine Content Decryption Module (CDM). When Iksha Shield is enabled, it downloads public filter-list updates from <code>easylist.to</code> (EasyList, EasyPrivacy) and <code>secure.fanboy.co.nz</code> (Fanboy's CookieMonster) and caches them locally in <code>iksha-shield-v2.bin</code>.</li>
       </ul>
 
       <h2>4. Changes to This Policy</h2>
@@ -253,16 +253,16 @@
         For bug reports, questions, or privacy inquiries, please open an issue on <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">GitHub Issues</a> or email <a href="mailto:atharvmishra14022005@gmail.com">atharvmishra14022005@gmail.com</a>.
       </p>
 
-      <h2>6. Third-Party Licenses &amp; Notices</h2>
+      <h2 id="third-party-notices">6. Third-Party Licenses &amp; Notices</h2>
       <p>
-        Iksha Browser is built on top of open-source and third-party components, each governed by its own license terms:
+        Iksha Browser is built on top of open-source and third-party components, each governed by its own license terms (full Chromium and Electron texts are bundled inside the app as <code>LICENSES.chromium.html</code> and <code>LICENSE.electron.txt</code>, and viewable under <code>Settings → About &amp; Updates → Open-Source Licenses</code>):
       </p>
       <ul>
-        <li><strong>Electron / Castlabs Electron for Content Security (ECS)</strong> — desktop application runtime and Widevine CDM integration</li>
-        <li><strong>Chromium</strong> — web rendering and networking engine</li>
-        <li><strong>@ghostery/adblocker-electron</strong> — network and cosmetic ad/tracker filtering engine</li>
-        <li><strong>electron-chrome-extensions</strong> &amp; <strong>electron-chrome-web-store</strong> — Chrome MV3 extension and Web Store compatibility layer</li>
-        <li><strong>electron-updater</strong> — in-app update delivery for direct Windows installer builds</li>
+        <li><strong>Electron</strong> (MIT) &amp; <strong>Castlabs Electron for Content Security (ECS)</strong> (MIT, Copyright (c) 2017-2025 castLabs GmbH) — desktop application runtime and Widevine CDM integration</li>
+        <li><strong>Chromium</strong> &amp; bundled components — web rendering and networking engine (see bundled <code>LICENSES.chromium.html</code>)</li>
+        <li><strong>@ghostery/adblocker-electron</strong> (<a href="https://github.com/ghostery/adblocker">MPL-2.0</a>, plus transitive <code>@ghostery/*</code> &amp; <code>@remusao/*</code> packages) — network and cosmetic ad/tracker filtering engine</li>
+        <li><strong>EasyList, EasyPrivacy &amp; Fanboy's CookieMonster</strong> (GPLv3 / CC BY-SA 3.0) — public filter lists fetched at runtime (not bundled in source or installer)</li>
+        <li><strong>cross-fetch</strong>, <strong>electron-chrome-extensions</strong>, <strong>electron-chrome-web-store</strong>, &amp; <strong>electron-updater</strong> (MIT)</li>
       </ul>
     </article>
 
@@ -270,6 +270,7 @@
       <span>© 2026 Atharv Mishra · Iksha Browser</span>
       <div class="footer-links">
         <a href="./">Download</a>
+        <a href="./terms.html">Terms</a>
         <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases">Release Notes</a>
         <a href="https://github.com/AtharvMishra14/iksha-browser-releases/issues">Report an Issue</a>
       </div>
