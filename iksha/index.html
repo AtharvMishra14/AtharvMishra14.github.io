@@ -313,7 +313,6 @@
       min-height: 312px;
       width: 100%;
       max-width: 100%;
-      transition: background 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
     }
 
     .preview-shell > * { min-width: 0; }
@@ -431,16 +430,34 @@
 
     .ws-btn[aria-pressed="true"] .ws-lbl { display: inline; }
 
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .preview-pins {
+      display: flex;
+      align-items: center;
       gap: 4px;
+      padding: 1px 0 2px;
     }
 
-    .preview-tile {
+    .preview-pin-tile {
+      width: 28px;
       height: 24px;
       border-radius: 6px;
       background: var(--pv-tile);
+      border: 1px solid var(--pv-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pv-text-2);
+      flex-shrink: 0;
+    }
+
+    .preview-pin-tile svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .preview-divider {
@@ -514,7 +531,6 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: background 220ms var(--ease), border-color 220ms var(--ease);
     }
 
     .preview-session-badge {
@@ -588,20 +604,19 @@
 
     .preview-controls {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
       padding: 0 2px;
       font-size: 11px;
       color: var(--text-3);
-      flex-wrap: wrap;
     }
 
     .theme-swatches {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
     }
 
     .swatch-btn {
@@ -609,15 +624,17 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-3);
-      border-radius: 999px;
-      padding: 2.5px 7px;
+      border-radius: 9px;
+      padding: 5px 8px;
       font-family: inherit;
-      font-size: 10.6px;
+      font-size: 10.8px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 5px;
       cursor: pointer;
       white-space: nowrap;
+      min-width: 0;
       transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
     }
 
@@ -633,12 +650,13 @@
     }
 
     .swatch-btn i {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--sw);
       border: 1px solid rgba(255, 255, 255, 0.25);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     /* Comparison Strip (Why Iksha vs Chrome) */
@@ -828,13 +846,29 @@
       display: inline-block;
     }
 
-    /* What's New in v1.3.0 */
+    /* What's New */
     .whats-new {
       padding: 22px 24px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 24px;
+    }
+
+    .whats-new-prev {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      gap: 7px;
+      font-size: 12.6px;
+      color: var(--text-3);
+      line-height: 1.54;
+    }
+
+    .whats-new-prev strong {
+      color: var(--text-2);
+      font-weight: 560;
     }
 
     .whats-new-head {
@@ -1009,7 +1043,7 @@
       .preview-search { width: 100%; }
       .whats-new { padding: 18px; }
       .feature-top { flex-wrap: wrap; gap: 6px; }
-      .preview-controls { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .swatch-btn { font-size: 10.2px; padding: 5px 5px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1041,18 +1075,18 @@
         <div>
           <div class="hero-eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>v1.3.0 · Windows 10/11 (x64) · Zero Telemetry</span>
+            <span>v1.5.1 · Windows 10/11 (x64) · Zero Telemetry</span>
           </div>
           <h1>Iksha Browser</h1>
           <p class="lead">
             A <strong>calm, local-first, zero-telemetry Chromium browser for Windows</strong> — isolated Workspaces, built-in ad/tracker blocking, Widevine DRM playback, vertical tabs, and no account or AI bloat.
           </p>
           <div class="cta-row">
-            <a class="btn-primary" href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/download/v1.3.0/Iksha-Setup-1.3.0.exe">
+            <a class="btn-primary" href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/download/v1.5.1/Iksha-Setup-1.5.1.exe">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14" />
               </svg>
-              <span>Download for Windows (v1.3.0)</span>
+              <span>Download for Windows (v1.5.1)</span>
             </a>
             <span class="store-pill" aria-label="Microsoft Store version is currently in certification and coming soon">
               <span class="dot-muted" aria-hidden="true"></span>
@@ -1063,9 +1097,9 @@
             -->
           </div>
           <p class="download-meta">
-            <span><code>Iksha-Setup-1.3.0.exe</code> · ~118.1 MiB (~123.9 MB)</span>
+            <span><code>Iksha-Setup-1.5.1.exe</code> · ~118.1 MiB (~123.9 MB)</span>
             <span>·</span>
-            <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/tag/v1.3.0">v1.3.0 notes</a>
+            <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/tag/v1.5.1">v1.5.1 notes</a>
             <span>·</span>
             <a href="https://github.com/AtharvMishra14/iksha-browser-releases/releases/latest">Always latest</a>
           </p>
@@ -1087,12 +1121,12 @@
                 <button type="button" class="ws-btn" style="--c:#a78bfa" data-ws-name="Dev" data-ws-color="#a78bfa" data-ws-part="persist:ws_dev" data-ws-url="localhost:3000" aria-pressed="false" aria-label="Dev workspace"><span class="dot"></span><span class="ws-lbl">Dev</span></button>
                 <button type="button" class="ws-btn" style="--c:#f472b6" data-ws-name="Explore" data-ws-color="#f472b6" data-ws-part="persist:ws_explore" data-ws-url="news.ycombinator.com" aria-pressed="false" aria-label="Explore workspace"><span class="dot"></span><span class="ws-lbl">Explore</span></button>
               </div>
-              <div class="preview-grid">
-                <div class="preview-tile"></div>
-                <div class="preview-tile"></div>
-                <div class="preview-tile"></div>
-              </div>
               <div class="preview-divider"></div>
+              <div class="preview-pins" id="pv-pins" aria-label="Scoped pinned tabs">
+                <span class="preview-pin-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <span class="preview-pin-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg></span>
+                <span class="preview-pin-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg></span>
+              </div>
               <div class="preview-tab active">
                 <span class="preview-tab-dot"></span>
                 <span id="pv-tab-label">Personal · Home</span>
@@ -1125,13 +1159,14 @@
           </div>
 
           <div class="preview-controls">
-            <span>Theme:</span>
+            <span>Theme (<span id="pv-theme-note">Graphite</span>):</span>
             <div class="theme-swatches" role="group" aria-label="Preview Iksha themes">
               <button type="button" class="swatch-btn" style="--sw:#3d414a" data-theme-pick="graphite" aria-pressed="true"><i></i>Graphite</button>
               <button type="button" class="swatch-btn" style="--sw:#eef0f3" data-theme-pick="alabaster" aria-pressed="false"><i></i>Alabaster</button>
               <button type="button" class="swatch-btn" style="--sw:#101114" data-theme-pick="ink" aria-pressed="false"><i></i>Ink</button>
               <button type="button" class="swatch-btn" style="--sw:#d98aa8" data-theme-pick="clay-rose" aria-pressed="false"><i></i>Clay Rose</button>
               <button type="button" class="swatch-btn" style="--sw:#6ab596" data-theme-pick="pine" aria-pressed="false"><i></i>Pine</button>
+              <button type="button" class="swatch-btn" style="--sw:linear-gradient(135deg,#16171b 50%,#eef0f3 50%)" data-theme-pick="system" aria-pressed="false"><i></i>System</button>
             </div>
           </div>
         </div>
@@ -1141,7 +1176,7 @@
         <div class="compare-head">
           <span>Everyday difference</span>
           <span>Standard Chrome</span>
-          <span class="iksha-col">Iksha Browser v1.3.0</span>
+          <span class="iksha-col">Iksha Browser v1.5.1</span>
         </div>
         <div class="compare-row">
           <div class="compare-label">Accounts &amp; telemetry</div>
@@ -1161,14 +1196,14 @@
         <div class="compare-row">
           <div class="compare-label">Chrome &amp; focus</div>
           <div class="compare-chrome">AI prompts, upsells &amp; busier toolbar chrome</div>
-          <div class="compare-iksha"><span class="check-dot" aria-hidden="true"></span><span>Compact vertical sidebar with GPU-composited Compact Peek (<code>Ctrl+S</code>), calm liquid-glass themes, and zero AI bloat / upsells</span></div>
+          <div class="compare-iksha"><span class="check-dot" aria-hidden="true"></span><span>Compact vertical sidebar with GPU-composited Compact Peek (<code>Ctrl+S</code>), scoped pinned tabs, calm liquid-glass themes, and zero AI bloat / upsells</span></div>
         </div>
       </section>
 
       <section id="features">
         <div class="section-head">
           <h2>Built for quiet, everyday speed</h2>
-          <p>Every feature below ships in v1.3.0 — local-first and ready out of the box.</p>
+          <p>Every feature below ships in v1.5.1 — local-first and ready out of the box.</p>
         </div>
 
         <div class="features">
@@ -1204,25 +1239,42 @@
 
           <article class="feature">
             <div class="feature-top">
-              <h3>Control-Center Settings &amp; 5 Themes</h3>
+              <h3>Fast Startup &amp; Unified Glass Design</h3>
               <span class="kbd">Ctrl+,</span>
             </div>
-            <p>Searchable floating Settings overlay with live theme switching and theme-matched website scrollbars layered over Windows 11 Mica translucency.</p>
+            <p>Non-blocking Widevine startup (<code>~9.2 s</code> → <code>~836 ms</code> cold startup to <code>renderer-ready</code>, sub-second first shell paint in isolated 3-run benchmark tests), <code>~35%</code> faster ad/tracker matching over 5k URLs, keyed DOM updates, shared <code>tokens.css</code> across all overlays, <strong>System (Auto)</strong> live Windows light/dark syncing, theme-matched view backgrounds (no white flashes), <code>Start Page</code> naming, and globe icons for IP/<code>localhost</code> tabs.</p>
             <div class="theme-pills" aria-label="Included themes">
               <span class="theme-chip" style="--tc:#3d414a"><i></i>Graphite</span>
               <span class="theme-chip" style="--tc:#eef0f3"><i></i>Alabaster</span>
               <span class="theme-chip" style="--tc:#101114"><i></i>Ink</span>
               <span class="theme-chip" style="--tc:#d98aa8"><i></i>Clay Rose</span>
               <span class="theme-chip" style="--tc:#6ab596"><i></i>Pine</span>
+              <span class="theme-chip" style="--tc:linear-gradient(135deg,#16171b 50%,#eef0f3 50%)"><i></i>System</span>
             </div>
           </article>
 
           <article class="feature">
             <div class="feature-top">
-              <h3>Vertical Tabs, Compact Peek &amp; Polish</h3>
+              <h3>Daily-Driver Browsing Comforts</h3>
+              <span class="kbd">Ctrl+0 / +/-</span>
+            </div>
+            <p>Click-through hover link preview pill, <strong>Reload / Stop (×)</strong> morph with subtle URL-pill loading bar, live clickable tab audio mute toggle, URL-pill zoom chip (<code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code>, click to reset), middle-click close (pinned-protected), and <strong>Duplicate Tab</strong>.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Scoped Pinned Strip &amp; Drag-and-Drop</h3>
               <span class="kbd">Ctrl+S</span>
             </div>
-            <p>Hide-only vertical tabs with GPU-composited Compact Peek motion, de-duplicated 4-tab drawer (<code>Saved | History | Archive | Files</code>), glass <code>Ctrl+F</code> Find pill, <code>Ctrl+/</code> Shortcuts guide, <code>Ctrl+Shift+T</code> reopen closed tab, and a 6-card animated onboarding tour (first-run + major/minor updates, toggleable).</p>
+            <p>Compact icon-only pinned favorites strip directly beneath the workspace switcher (exempt from auto-archive), drag-and-drop tab reordering, and drag-onto-workspace container switching — paired with hide-only vertical tabs, GPU-composited Compact Peek, and the 4-tab drawer (<code>Saved | History | Archive | Files</code>).</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-top">
+              <h3>Calm Error Page, Window State &amp; Safer Tour</h3>
+              <span class="kbd">Ctrl+/</span>
+            </div>
+            <p>Local theme-matched offline/error page (<strong>Try Again</strong>, <strong>Go Back</strong>, escaped technical details), missing-<code>&lt;title&gt;</code> navigation fallback, persistent window bounds and maximize state (fresh installs open maximized), and the <strong>7-card animated Welcome &amp; Update Tour</strong> with an animated Workspaces card, Maximize-safe uncovered titlebar controls, and click-outside backdrop protection (explicit <strong>Skip</strong>, <strong>Get Started</strong>, or <strong>Esc</strong> to close).</p>
           </article>
 
           <article class="feature">
@@ -1245,17 +1297,19 @@
       <section id="whats-new" class="whats-new">
         <div class="whats-new-head">
           <div class="whats-new-title">
-            <h2>What’s New in v1.3.0</h2>
+            <h2>What’s New in v1.5.1</h2>
             <span class="ver-badge">Latest release</span>
           </div>
           <a class="whats-new-link" href="https://github.com/AtharvMishra14/iksha-browser-releases">All releases &amp; changelog →</a>
         </div>
         <ul>
-          <li><strong>Isolated Workspaces &amp; Container Tabs:</strong> Separate cookies, logins, and storage per workspace in one window (<code>Personal</code>, <code>Work</code>, <code>Dev</code>, <code>Explore</code>, plus custom spaces). Existing logins carry over intact under <code>Personal</code> (<code>persist:iksha</code>).</li>
-          <li><strong>Quick switching &amp; domain routing:</strong> Jump with <code>Ctrl+Alt+1–9</code> or <code>w:</code> in Command Finder, move tabs or open links in any container, and configure <em>“Always open this site in…”</em> rules in Settings.</li>
-          <li><strong>Post-command shortcut focus fix + Reopen Closed Tab:</strong> Chained shortcuts (<code>Ctrl+L</code>, <code>Ctrl+F</code>, <code>Ctrl+/</code>, <code>Ctrl+,</code>, <code>Ctrl+S</code>, <code>Ctrl+Alt+1–9</code>) keep working immediately without clicking back into the page, plus <code>Ctrl+Shift+T</code> to restore closed tabs.</li>
-          <li><strong>Workspace-aware snapshots:</strong> Time-Machine session snapshots and archived tabs now remember which container they belonged to when restored.</li>
+          <li><strong>Explicit-dismiss onboarding tour:</strong> Clicking the dimmed backdrop outside the welcome/update tour card no longer closes it or stamps completion early — instead the card gives a gentle feedback pulse while keeping keyboard focus intact.</li>
+          <li><strong>Clear exit paths:</strong> Only explicit <strong>Skip</strong>, <strong>Get Started</strong> (Card 7), or <strong>Esc</strong> close the tour and save your seen version (light-dismiss on Command Finder and Shield remains unchanged).</li>
         </ul>
+        <div class="whats-new-prev">
+          <div><strong>v1.5.0:</strong> Added hover link preview pill, Reload/Stop (<code>×</code>) morph with URL-pill loading bar, live audio mute toggle, URL-pill zoom chip, middle-click close (pinned-protected), Duplicate Tab, scoped icon-only pinned strip beneath the workspace switcher, drag-and-drop tab reordering and workspace drops, single container dot in the URL pill, calm local error page, missing-<code>&lt;title&gt;</code> fallback, persistent window state (fresh installs open maximized), and Maximize-safe tour/overlay framing.</div>
+          <div><strong>v1.4.0:</strong> Non-blocking Widevine startup (<code>~9.2 s</code> → <code>~836 ms</code> cold startup to <code>renderer-ready</code> in isolated tests), <code>~35%</code> faster Shield matching over 5k URLs, keyed DOM updates, shared <code>tokens.css</code> across all overlays, <code>System (Auto)</code> theme syncing, theme-matched view backgrounds, <code>Start Page</code> naming, globe icons for IP/<code>localhost</code> tabs, and the 7-card tour with animated Workspaces &amp; Container Tabs card.</div>
+        </div>
       </section>
 
       <section class="req-strip" aria-label="System requirements">
@@ -1287,6 +1341,28 @@
       const urlText = document.getElementById('pv-url-text');
       const partText = document.getElementById('pv-part');
       const tabLabel = document.getElementById('pv-tab-label');
+      const themeNote = document.getElementById('pv-theme-note');
+      const lightMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let selectedTheme = 'graphite';
+
+      const LABELS = {
+        graphite: 'Graphite',
+        alabaster: 'Alabaster',
+        ink: 'Ink',
+        'clay-rose': 'Clay Rose',
+        pine: 'Pine'
+      };
+
+      function applyPreviewTheme() {
+        if (selectedTheme === 'system') {
+          const resolved = lightMq && lightMq.matches ? 'alabaster' : 'graphite';
+          shell.setAttribute('data-preview-theme', resolved);
+          if (themeNote) themeNote.textContent = 'System · ' + LABELS[resolved];
+        } else {
+          shell.setAttribute('data-preview-theme', selectedTheme);
+          if (themeNote) themeNote.textContent = LABELS[selectedTheme] || selectedTheme;
+        }
+      }
 
       wsDotButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1303,9 +1379,17 @@
         btn.addEventListener('click', () => {
           themeButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
           btn.setAttribute('aria-pressed', 'true');
-          shell.setAttribute('data-preview-theme', btn.dataset.themePick);
+          selectedTheme = btn.dataset.themePick;
+          applyPreviewTheme();
         });
       });
+
+      if (lightMq && lightMq.addEventListener) {
+        lightMq.addEventListener('change', () => {
+          if (selectedTheme === 'system') applyPreviewTheme();
+        });
+      }
+      applyPreviewTheme();
     })();
   </script>
 </body>

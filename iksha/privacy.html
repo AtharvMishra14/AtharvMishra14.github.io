@@ -201,7 +201,7 @@
 
     <article class="policy">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: December 30, 2026 · Applies to Iksha Browser for Windows (direct installer and Microsoft Store builds)</p>
+      <p class="meta">Effective date: December 30, 2026 · Updated: December 31, 2026 · Applies to Iksha Browser for Windows (direct installer and Microsoft Store builds)</p>
 
       <p>
         Iksha Browser is developed by Atharv Mishra with a simple privacy principle: your browsing belongs on your device. This policy explains what data stays local, what direct network connections the browser makes, and how to reach support.
@@ -218,10 +218,14 @@
       </p>
       <ul>
         <li>Browsing history, cookies, site storage, and cached files (separated per isolated Workspace container, e.g. Personal, Work, Dev, Explore, or custom spaces)</li>
-        <li>Bookmarks, pinned tabs, workspace definitions, domain routing rules, local session snapshots, archived tabs, and downloads metadata</li>
+        <li>Bookmarks, pinned tabs, workspace definitions, domain routing rules, local session snapshots (including per-tab <code>pinned</code> state alongside <code>workspaceId</code>), archived tabs, and downloads metadata</li>
+        <li>Main window bounds and maximized state in <code>window-state.json</code> (never written by Private windows)</li>
         <li>Appearance preferences, search engine selection, URL tracking-tag cleaner allowlist, and browser settings</li>
         <li>Chrome extensions you install and their local extension storage</li>
       </ul>
+      <p>
+        <strong>Offline &amp; Error Pages:</strong> Iksha's built-in offline/error page (<code>error.html</code>) renders strictly locally on your device with zero crash or error reports sent externally.
+      </p>
       <p>
         <strong>Private Windows:</strong> Opening a Private window (<code>Ctrl+Shift+N</code>) uses a separate in-memory session with extensions disabled. Cookies, cached data, and site storage created in a Private window are discarded when it closes, and Private visits are not added to your history.
       </p>
